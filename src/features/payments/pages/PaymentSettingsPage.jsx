@@ -16,6 +16,7 @@ import paymentsApi from '../api/paymentsApi'
 import FeePayoutSetupCard from '../components/coach/FeePayoutSetupCard'
 import BillingModeCard from '../components/BillingModeCard'
 import BillingBasisCard from '../components/BillingBasisCard'
+import FeePlansCard from '../components/FeePlansCard'
 import { monthStr } from '../utils/formatDueShort'
 
 function defaultGenerateMonth() {
@@ -105,6 +106,7 @@ export default function PaymentSettingsPage() {
       {error ? <CAlert color="danger">{error}</CAlert> : null}
 
       <FeePayoutSetupCard />
+      <FeePlansCard />
       <BillingModeCard />
       <BillingBasisCard />
 

@@ -23,6 +23,7 @@ import { sanitizeStudentNotesForDisplay } from '../../batches/utils/batchDisplay
 import { formatDisplayDateDmy } from '../../dashboard/utils/calendarDate'
 import studentsApi from '../api/studentsApi'
 import EnrolmentBillingCard from '../../payments/components/EnrolmentBillingCard'
+import StudentFeePlanCard from '../../payments/components/StudentFeePlanCard'
 
 const initialsFromName = (name) =>
   String(name || '')
@@ -166,6 +167,17 @@ const StudentDetailPage = () => {
         <CCol lg={6}>
           <StudentParentsCard studentId={studentId} studentName={name} />
           <StudentLoginCard studentId={studentId} studentName={name} />
+          <StudentFeePlanCard
+            studentId={studentId}
+            activityId={selectedStudent.activity_id || selectedStudent.activityId || ''}
+            batchIds={Array.isArray(selectedStudent.batch_ids)
+              ? selectedStudent.batch_ids.map(String)
+              : Array.isArray(selectedStudent.batchIds)
+                ? selectedStudent.batchIds.map(String)
+                : []}
+            currentFeePlan={selectedStudent.feePlan || selectedStudent.fee_plan || null}
+            onChanged={() => fetchStudentById(studentId)}
+          />
           <EnrolmentBillingCard
             studentId={studentId}
             batchIds={Array.isArray(selectedStudent.batch_ids)
