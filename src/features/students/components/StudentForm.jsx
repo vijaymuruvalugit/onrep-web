@@ -1,7 +1,7 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { yupResolver } from '@hookform/resolvers/yup'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { useSelector } from 'react-redux'
 import {
   CAlert,
@@ -23,6 +23,7 @@ import CIcon from '@coreui/icons-react'
 import { cilArrowLeft, cilSave } from '@coreui/icons'
 import studentSchema from '../validations/studentSchema'
 import { getWorkspaceDisplay } from '../../../core/activityWorkspace/activityDisplay'
+import registrationFeesApi from '../../payments/api/registrationFeesApi'
 
 const defaultValues = {
   fullName: '',
@@ -37,18 +38,22 @@ const defaultValues = {
   medicalNotes: '',
   notes: '',
   status: 'active',
+  registrationFeeAction: 'charge',
 }
 
 const StudentForm = ({ title, subtitle, submitLabel, initialValues, saving, error, onSubmit }) => {
   const navigate = useNavigate()
   const workspaceActivities = useSelector((state) => state.workspace.activities)
   const activeActivityId = useSelector((state) => state.workspace.activeActivityId)
-  const { register, handleSubmit, formState, reset, setValue } = useForm({
+  const isCreate = !initialValues
+  const [registrationCharge, setRegistrationCharge] = useState(null)
+  const { register, handleSubmit, formState, reset, setValue, control } = useForm({
     resolver: yupResolver(studentSchema),
     defaultValues,
   })
 
   const { errors, isDirty } = formState
+  const watchedActivityId = useWatch({ control, name: 'activityId' })
 
   useEffect(() => {
     if (initialValues) {
@@ -65,6 +70,25 @@ const StudentForm = ({ title, subtitle, submitLabel, initialValues, saving, erro
       setValue('activityId', activeActivityId, { shouldDirty: false })
     }
   }, [initialValues, activeActivityId, workspaceActivities, setValue])
+
+  useEffect(() => {
+    if (!isCreate) {
+      setRegistrationCharge(null)
+      return
+    }
+    let cancelled = false
+    registrationFeesApi
+      .getApplicable({ activityId: watchedActivityId || undefined })
+      .then((charge) => {
+        if (!cancelled) setRegistrationCharge(charge || null)
+      })
+      .catch(() => {
+        if (!cancelled) setRegistrationCharge(null)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [isCreate, watchedActivityId])
 
   useEffect(() => {
     const beforeUnload = (event) => {
@@ -213,6 +237,21 @@ const StudentForm = ({ title, subtitle, submitLabel, initialValues, saving, erro
                 </div>
               )}
             </CCol>
+            {isCreate && registrationCharge ? (
+              <CCol md={4}>
+                <CFormLabel htmlFor="registrationFeeAction">Registration fee</CFormLabel>
+                <div className="small mb-2">
+                  {registrationCharge.name}: ₹{registrationCharge.amountInr} (one-time)
+                </div>
+                <CFormSelect id="registrationFeeAction" {...register('registrationFeeAction')}>
+                  <option value="charge">Charge on create</option>
+                  <option value="waive">Waive (no cash payment)</option>
+                  <option value="previously_paid">Previously paid</option>
+                  <option value="not_applicable">Not applicable</option>
+                  <option value="skip">Skip for now</option>
+                </CFormSelect>
+              </CCol>
+            ) : null}
           </CRow>
 
           <CRow className="g-3 mb-2">

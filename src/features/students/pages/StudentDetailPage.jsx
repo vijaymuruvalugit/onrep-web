@@ -24,6 +24,7 @@ import { formatDisplayDateDmy } from '../../dashboard/utils/calendarDate'
 import studentsApi from '../api/studentsApi'
 import EnrolmentBillingCard from '../../payments/components/EnrolmentBillingCard'
 import StudentFeePlanCard from '../../payments/components/StudentFeePlanCard'
+import StudentRegistrationFeeCard from '../../payments/components/StudentRegistrationFeeCard'
 
 const initialsFromName = (name) =>
   String(name || '')
@@ -176,6 +177,12 @@ const StudentDetailPage = () => {
                 ? selectedStudent.batchIds.map(String)
                 : []}
             currentFeePlan={selectedStudent.feePlan || selectedStudent.fee_plan || null}
+            onChanged={() => fetchStudentById(studentId)}
+          />
+          <StudentRegistrationFeeCard
+            studentId={studentId}
+            activityId={selectedStudent.activity_id || selectedStudent.activityId || ''}
+            current={selectedStudent.registrationFee || selectedStudent.registration_fee || null}
             onChanged={() => fetchStudentById(studentId)}
           />
           <EnrolmentBillingCard

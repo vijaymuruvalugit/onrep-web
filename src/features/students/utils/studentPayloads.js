@@ -16,6 +16,8 @@ export function toStudentCreatePayload(values) {
     notes: values.notes?.trim() || undefined,
     status: values.status || undefined,
     batchIds: Array.isArray(values.batchIds) ? values.batchIds : [],
+    feePlanId: values.feePlanId?.trim() || undefined,
+    registrationFeeAction: values.registrationFeeAction || undefined,
   }
 
   if (values.dateOfBirth) payload.dateOfBirth = values.dateOfBirth
@@ -42,5 +44,7 @@ export function fromStudentToFormValues(student) {
     notes: student?.notes || '',
     status: student?.status || 'active',
     batchIds: Array.isArray(student?.batch_ids) ? student.batch_ids.map(String) : [],
+    feePlanId: student?.feePlan?.id || student?.fee_plan?.id || '',
+    registrationFeeAction: 'charge',
   }
 }
