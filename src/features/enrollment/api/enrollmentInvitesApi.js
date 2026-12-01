@@ -1,4 +1,4 @@
-import http from '../../../core/api/http'
+import http from '../../../api/http'
 
 const enrollmentInvitesApi = {
   async list(params = {}) {

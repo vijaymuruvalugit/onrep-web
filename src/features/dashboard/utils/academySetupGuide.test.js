@@ -13,8 +13,8 @@ const CORE_IDS = [
   'enable_activity',
   'create_places',
   'add_coaches',
-  'add_students',
   'create_batches',
+  'add_students',
   'enrol_students',
   'assign_coaches',
   'first_schedule',
@@ -45,7 +45,14 @@ describe('academySetupGuide', () => {
     }
     expect(DASHBOARD_PAGES['/coach/schedule']).toBeDefined()
     expect(DASHBOARD_PAGES['/coach/places']).toBeDefined()
+    expect(DASHBOARD_PAGES['/coach/enrollment-invites']).toBeDefined()
     expect(DASHBOARD_PAGES['/coach/students/new']).toBeDefined()
+  })
+
+  it('makes invitation-first the primary student onboarding CTA', () => {
+    const inviteStep = ACADEMY_SETUP_CORE_STEPS.find((s) => s.id === 'add_students')
+    expect(inviteStep.to).toBe('/coach/enrollment-invites')
+    expect(inviteStep.ctaLabel).toMatch(/invite/i)
   })
 
   it('marks the first incomplete required step as next', () => {

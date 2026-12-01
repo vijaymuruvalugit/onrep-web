@@ -50,8 +50,8 @@ const StudentsTable = ({
   onRetry,
   error,
   canRetry = false,
-  emptyTitle = 'No students added yet.',
-  emptyHint = 'Start by creating the first student profile.',
+  emptyTitle = 'No students yet.',
+  emptyHint = 'Invite a parent or adult by phone — they complete registration in the browser.',
   showEmptyAction = true,
 }) => {
   const navigate = useNavigate()
@@ -77,14 +77,17 @@ const StudentsTable = ({
     <CCard>
       <CCardHeader className="d-flex justify-content-between align-items-center">
         <strong>Students</strong>
-        <div className="d-flex gap-2">
+        <div className="d-flex gap-2 flex-wrap">
+          <CButton as={Link} color="primary" size="sm" to="/coach/enrollment-invites">
+            <CIcon icon={cilPlus} className="me-1" />
+            Invite to enroll
+          </CButton>
+          <CButton as={Link} color="primary" variant="outline" size="sm" to="/coach/students/new">
+            Add manually
+          </CButton>
           <CButton as={Link} color="primary" variant="outline" size="sm" to="/coach/students/import">
             <CIcon icon={cilCloudUpload} className="me-1" />
             Upload Excel
-          </CButton>
-          <CButton as={Link} color="primary" size="sm" to="/coach/students/new">
-            <CIcon icon={cilPlus} className="me-1" />
-            Add Student
           </CButton>
         </div>
       </CCardHeader>
@@ -125,9 +128,14 @@ const StudentsTable = ({
                       <div className="fw-semibold">{emptyTitle}</div>
                       <div className="text-body-secondary small mb-3">{emptyHint}</div>
                       {showEmptyAction ? (
-                        <CButton as={Link} color="primary" to="/coach/students/new">
-                          Add Student
-                        </CButton>
+                        <div className="d-flex justify-content-center gap-2 flex-wrap">
+                          <CButton as={Link} color="primary" to="/coach/enrollment-invites">
+                            Invite to enroll
+                          </CButton>
+                          <CButton as={Link} color="primary" variant="outline" to="/coach/students/new">
+                            Add manually
+                          </CButton>
+                        </div>
                       ) : null}
                     </div>
                   </CTableDataCell>

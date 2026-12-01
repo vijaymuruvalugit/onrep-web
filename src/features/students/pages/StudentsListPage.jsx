@@ -90,11 +90,11 @@ const StudentsListPage = () => {
           })
         }
         canRetry
-        emptyTitle={hasActiveFilters ? 'No students match' : 'No students added yet.'}
+        emptyTitle={hasActiveFilters ? 'No students match' : 'No students yet.'}
         emptyHint={
           hasActiveFilters
             ? 'Try a different name, status, or batch.'
-            : 'Start by creating the first student profile.'
+            : 'Invite a parent or adult by phone, or add a student manually.'
         }
         showEmptyAction={!hasActiveFilters}
       />

@@ -41,26 +41,28 @@ export const ACADEMY_SETUP_CORE_STEPS = Object.freeze([
     required: true,
   },
   {
-    id: 'add_students',
-    title: 'Add students',
-    haveReady: 'Have ready: student name and contact details. You can enrol them in a batch after you create one.',
-    ctaLabel: 'Add students',
-    to: '/coach/students/new',
-    required: true,
-  },
-  {
     id: 'create_batches',
     title: 'Create batches',
-    haveReady: 'Have ready: batch name, activity, a venue from Places, and students already added.',
+    haveReady: 'Have ready: batch name, activity, and a venue from Places. Students can join later by invitation.',
     ctaLabel: 'Open Batches',
     to: '/coach/batches',
     required: true,
   },
   {
+    id: 'add_students',
+    title: 'Invite students to enroll',
+    haveReady:
+      'Have ready: a parent or adult mobile number. They complete registration in the browser. Manual Add student remains available as an alternative.',
+    ctaLabel: 'Invite to enroll',
+    to: '/coach/enrollment-invites',
+    required: true,
+  },
+  {
     id: 'enrol_students',
-    title: 'Enrol students in batches',
-    haveReady: 'Have ready: the students and batches from the steps above.',
-    ctaLabel: 'Enrol in batches',
+    title: 'Confirm batch rosters',
+    haveReady:
+      'Have ready: invited students and batches. Recipients can select a batch during enrollment; adjust roster here if needed.',
+    ctaLabel: 'Open Batches',
     to: '/coach/batches',
     required: true,
   },
@@ -86,17 +88,18 @@ export const ACADEMY_SETUP_CORE_STEPS = Object.freeze([
 export const ACADEMY_SETUP_RECOMMENDED_STEPS = Object.freeze([
   {
     id: 'set_up_fees',
-    title: 'Set up fees',
-    haveReady: 'Have ready: UPI ID or bank details so parents know how to pay.',
+    title: 'Set up training plans and fees',
+    haveReady:
+      'Have ready: monthly amounts, optional multi-period billing options, registration fees, and UPI or bank payout details.',
     ctaLabel: 'Set up fees',
     to: '/coach/payments/settings',
     required: false,
   },
   {
     id: 'connect_guardians',
-    title: 'Connect parents or guardians',
+    title: 'Connect extra guardians (existing students)',
     haveReady:
-      'Open a student and use Invite parent on their details. The Parents page only lists who is already linked or invited.',
+      'For students already on the roster, open their profile and use Invite parent. New families should use Enrollment invites instead.',
     ctaLabel: 'Open students',
     to: '/coach/students',
     required: false,

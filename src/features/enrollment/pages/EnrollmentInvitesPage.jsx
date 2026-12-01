@@ -193,6 +193,8 @@ export default function EnrollmentInvitesPage() {
             <div className="col-md-4">
               <CFormLabel>Mobile number</CFormLabel>
               <IndiaPhoneField
+                label=""
+                className="mb-0"
                 value={form.phone}
                 onChange={(v) => setField('phone', v)}
                 disabled={submitting}
