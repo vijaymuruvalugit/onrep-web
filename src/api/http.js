@@ -120,6 +120,20 @@ http.interceptors.request.use(async (config) => {
     nextConfig.headers.Authorization = `Bearer ${token}`
   }
 
+  // ENR-00 / S7 — pin academy context from the authenticated session user.
+  // Preferences alone must not silently authorize a different academy.
+  const sessionUser = authStorage.getUser()
+  const academyId =
+    sessionUser?.academy_id ||
+    sessionUser?.academyId ||
+    sessionUser?.academy?.id ||
+    null
+  if (academyId && isValidUuid(String(academyId))) {
+    nextConfig.headers['x-academy-id'] = String(academyId).trim()
+  } else {
+    delete nextConfig.headers['x-academy-id']
+  }
+
   const fullUrl = buildFullUrl(nextConfig)
   const pathForRules = normalizeApiPath(fullUrl)
   const skipHeader =
