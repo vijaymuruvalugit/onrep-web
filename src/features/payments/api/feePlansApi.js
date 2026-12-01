@@ -26,13 +26,31 @@ export const feePlansApi = {
     return data || null
   },
 
-  async assign({ studentId, feePlanId, batchIds }) {
+  async assign({ studentId, feePlanId, billingOptionId, batchIds }) {
     const { data } = await http.put('/fee-plans/assignments', {
       studentId,
       feePlanId,
+      ...(billingOptionId !== undefined ? { billingOptionId } : {}),
       ...(Array.isArray(batchIds) ? { batchIds } : {}),
     })
     return data?.assignment || null
+  },
+
+  async listBillingOptions(planId, { includeInactive = true } = {}) {
+    const { data } = await http.get(`/fee-plans/${planId}/billing-options`, {
+      params: includeInactive ? { includeInactive: 'true' } : undefined,
+    })
+    return data?.options || []
+  },
+
+  async createBillingOption(planId, payload) {
+    const { data } = await http.post(`/fee-plans/${planId}/billing-options`, payload)
+    return data?.option || null
+  },
+
+  async updateBillingOption(planId, optionId, payload) {
+    const { data } = await http.patch(`/fee-plans/${planId}/billing-options/${optionId}`, payload)
+    return data?.option || null
   },
 }
 

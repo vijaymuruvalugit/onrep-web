@@ -203,7 +203,17 @@ export default function FeePlansCard() {
                       <CTableDataCell>{plan.name}</CTableDataCell>
                       <CTableDataCell>{plan.activityName || '—'}</CTableDataCell>
                       <CTableDataCell>{frequencyLabel(plan)}</CTableDataCell>
-                      <CTableDataCell>₹{plan.monthlyFeeInr}</CTableDataCell>
+                      <CTableDataCell>
+                        ₹{plan.monthlyFeeInr}
+                        {Array.isArray(plan.billingOptions) && plan.billingOptions.length > 1 ? (
+                          <div className="small text-body-secondary">
+                            {plan.billingOptions
+                              .filter((o) => o.isActive)
+                              .map((o) => `${o.billingFrequency}: ₹${o.amountInr}`)
+                              .join(' · ')}
+                          </div>
+                        ) : null}
+                      </CTableDataCell>
                       <CTableDataCell>{plan.isActive ? 'Active' : 'Inactive'}</CTableDataCell>
                       <CTableDataCell className="text-end">
                         <CButton color="link" className="px-1" onClick={() => startEdit(plan)}>
@@ -329,9 +339,121 @@ export default function FeePlansCard() {
                 </CButton>
               ) : null}
             </div>
+
+            {editingId ? (
+              <BillingOptionsEditor
+                planId={editingId}
+                monthlyFeeInr={form.monthlyFeeInr}
+                options={plans.find((p) => String(p.id) === String(editingId))?.billingOptions || []}
+                onChanged={load}
+              />
+            ) : null}
           </>
         )}
       </CCardBody>
     </CCard>
+  )
+}
+
+const BILLING_FREQ_OPTIONS = [
+  { value: 'quarterly', label: 'Quarterly (3 months)' },
+  { value: 'half_yearly', label: 'Half-yearly (6 months)' },
+  { value: 'yearly', label: 'Yearly (12 months)' },
+  { value: 'one_time', label: 'One-time course' },
+]
+
+function BillingOptionsEditor({ planId, monthlyFeeInr, options, onChanged }) {
+  const [frequency, setFrequency] = useState('quarterly')
+  const [pricingMode, setPricingMode] = useState('fixed')
+  const [amountInr, setAmountInr] = useState('')
+  const [discountPercent, setDiscountPercent] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
+
+  const handleAdd = async () => {
+    setSaving(true)
+    setError('')
+    try {
+      await feePlansApi.createBillingOption(planId, {
+        billingFrequency: frequency,
+        pricingMode,
+        amountInr: pricingMode === 'fixed' ? Number(amountInr) : undefined,
+        discountPercent: pricingMode === 'percent_discount' ? Number(discountPercent) : undefined,
+      })
+      setAmountInr('')
+      setDiscountPercent('')
+      if (typeof onChanged === 'function') await onChanged()
+    } catch (e) {
+      setError(e?.message || 'Failed to add billing option')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <div className="mt-4 border-top pt-3">
+      <h6>Billing options</h6>
+      <div className="small text-body-secondary mb-2">
+        Monthly remains the default list price (₹{monthlyFeeInr || '—'}). Add quarterly, half-yearly,
+        yearly, or one-time packages without creating separate plans.
+      </div>
+      {error ? <CAlert color="danger">{error}</CAlert> : null}
+      <ul className="small mb-3">
+        {(options || []).map((o) => (
+          <li key={o.id}>
+            {o.name || o.billingFrequency}: ₹{o.amountInr}
+            {o.pricingMode === 'percent_discount' ? ` (${o.discountPercent}% off)` : ''}
+            {o.isActive ? '' : ' · inactive'}
+          </li>
+        ))}
+      </ul>
+      <div className="row g-2 align-items-end">
+        <div className="col-md-3">
+          <CFormLabel>Frequency</CFormLabel>
+          <CFormSelect value={frequency} onChange={(e) => setFrequency(e.target.value)}>
+            {BILLING_FREQ_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </CFormSelect>
+        </div>
+        <div className="col-md-3">
+          <CFormLabel>Pricing</CFormLabel>
+          <CFormSelect value={pricingMode} onChange={(e) => setPricingMode(e.target.value)}>
+            <option value="fixed">Fixed package price</option>
+            <option value="percent_discount">% discount on monthly × months</option>
+          </CFormSelect>
+        </div>
+        {pricingMode === 'fixed' ? (
+          <div className="col-md-3">
+            <CFormLabel>Amount (INR)</CFormLabel>
+            <CFormInput
+              type="number"
+              min={0}
+              value={amountInr}
+              onChange={(e) => setAmountInr(e.target.value)}
+            />
+          </div>
+        ) : (
+          <div className="col-md-3">
+            <CFormLabel>Discount %</CFormLabel>
+            <CFormInput
+              type="number"
+              min={0}
+              max={100}
+              step="0.01"
+              value={discountPercent}
+              onChange={(e) => setDiscountPercent(e.target.value)}
+            />
+          </div>
+        )}
+        <div className="col-md-3">
+          <CButton color="primary" variant="outline" disabled={saving} onClick={handleAdd}>
+            {saving ? <CSpinner size="sm" /> : 'Add option'}
+          </CButton>
+        </div>
+      </div>
+    </div>
   )
 }

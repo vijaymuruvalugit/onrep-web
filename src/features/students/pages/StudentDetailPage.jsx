@@ -177,6 +177,12 @@ const StudentDetailPage = () => {
                 ? selectedStudent.batchIds.map(String)
                 : []}
             currentFeePlan={selectedStudent.feePlan || selectedStudent.fee_plan || null}
+            currentBillingOption={
+              selectedStudent.billingOption || selectedStudent.billing_option || null
+            }
+            currentCoverage={
+              selectedStudent.billingCoverage || selectedStudent.billing_coverage || null
+            }
             onChanged={() => fetchStudentById(studentId)}
           />
           <StudentRegistrationFeeCard
