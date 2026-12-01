@@ -67,7 +67,7 @@ const FeeCollectionModeCard = ({ initialPaymentModule, onPaymentModuleChange }) 
         setError({
           ...e,
           message:
-            'Online checkout is currently unavailable. Stay on manual tracking, or contact OnRep support.',
+            'Online checkout is currently unavailable. Stay on manual tracking, or contact OnRep Academy support.',
         })
       } else {
         setError(e)
@@ -130,7 +130,7 @@ const FeeCollectionModeCard = ({ initialPaymentModule, onPaymentModuleChange }) 
               >
                 <div className="fw-semibold">Online checkout</div>
                 <div className="small opacity-75">
-                  Parents pay online through OnRep. Money is sent to your payout details.
+                  Parents pay online through OnRep Academy. Money is sent to your payout details.
                 </div>
               </CButton>
             </div>
@@ -138,7 +138,7 @@ const FeeCollectionModeCard = ({ initialPaymentModule, onPaymentModuleChange }) 
             {!automatedAvailable ? (
               <CAlert color="light" className="mb-0 py-2 text-body border">
                 Online checkout is currently unavailable. Manual payments always work — contact
-                OnRep support if you&apos;d like to enable online checkout for your academy.
+                OnRep Academy support if you&apos;d like to enable online checkout for your academy.
               </CAlert>
             ) : (
               <p className="text-body-secondary small mb-0">

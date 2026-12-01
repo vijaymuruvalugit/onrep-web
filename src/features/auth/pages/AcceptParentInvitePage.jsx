@@ -251,7 +251,7 @@ const AcceptParentInvitePage = () => {
     ? `You already have a parent account. Enter your password to link ${preview.studentName} at ${preview.academyName}.`
     : preview?.studentName && preview?.academyName
       ? `Follow ${preview.studentName} at ${preview.academyName}. Prefer the mobile app with phone OTP; web password is optional.`
-      : 'Prefer the OnRep mobile app with phone OTP. Web password signup is optional.'
+      : 'Prefer the OnRep Academy mobile app with phone OTP. Web password signup is optional.'
 
   const formKey = `${profile.inviteeEmail}|${profile.inviteeName}|${isExistingAccount}`
 
@@ -260,12 +260,12 @@ const AcceptParentInvitePage = () => {
       <CAlert color="info" className="mb-3">
         {profile.inviteePhone ? (
           <>
-            Install OnRep and sign in with phone OTP using <strong>{profile.inviteePhone}</strong>. That activates
+            Install OnRep Academy and sign in with phone OTP using <strong>{profile.inviteePhone}</strong>. That activates
             parent access without a password.
           </>
         ) : (
           <>
-            Install OnRep and sign in with the phone number from your invite email (OTP). That is the primary way to
+            Install OnRep Academy and sign in with the phone number from your invite email (OTP). That is the primary way to
             access the parent app.
           </>
         )}

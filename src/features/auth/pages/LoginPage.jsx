@@ -146,7 +146,7 @@ const LoginPage = () => {
                 Signing in…
               </>
             ) : (
-              'Sign in to OnRep'
+              'Sign in to OnRep Academy'
             )}
           </CButton>
         </CForm>

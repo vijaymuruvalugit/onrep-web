@@ -61,11 +61,11 @@ const AcceptCoachInvitePage = () => {
   return (
     <AuthShell
       title="Join your academy"
-      subtitle="Use the OnRep mobile app with your invited phone number (OTP). Set a password here only if you also need web access."
+      subtitle="Use the OnRep Academy mobile app with your invited phone number (OTP). Set a password here only if you also need web access."
       badge="COACH INVITE"
     >
       <CAlert color="info" className="mb-3">
-        Day-to-day coaching is on the <strong>mobile app</strong>: install OnRep → Sign in with phone → use the
+        Day-to-day coaching is on the <strong>mobile app</strong>: install OnRep Academy → Sign in with phone → use the
         number from your invite email. This page is optional for web/admin password access.
       </CAlert>
       {!token ? (

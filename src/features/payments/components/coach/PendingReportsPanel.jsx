@@ -36,7 +36,7 @@ const PendingReportsPanel = ({
     <CCard className="mb-3">
       <CCardHeader className="d-flex justify-content-between align-items-center">
         <span>
-          Pending parent reports
+          Reported — awaiting coach confirmation
           {reports.length ? (
             <CBadge color="warning" className="ms-2">
               {reports.length}
@@ -46,6 +46,9 @@ const PendingReportsPanel = ({
         {loading ? <CSpinner size="sm" /> : null}
       </CCardHeader>
       <CCardBody>
+        <p className="text-body-secondary small mb-3">
+          These are parent self-reports only. Online Razorpay payments settle automatically and never appear here.
+        </p>
         {error ? (
           <CAlert color="danger" className="mb-3 py-2">
             {error.message || 'Unable to load reports.'}
@@ -53,7 +56,7 @@ const PendingReportsPanel = ({
         ) : null}
 
         {!loading && reports.length === 0 ? (
-          <p className="text-body-secondary mb-0">No pending reports.</p>
+          <p className="text-body-secondary mb-0">No parent reports waiting for confirmation.</p>
         ) : null}
 
         <div className="d-flex flex-column gap-3">

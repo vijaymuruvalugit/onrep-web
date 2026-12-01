@@ -92,6 +92,24 @@ export const paymentsApi = {
     return data || {}
   },
 
+  async getCoachPaymentHistory({ studentId, limit, cursor, status, periodMonth, q } = {}) {
+    const params = {}
+    if (studentId) params.studentId = studentId
+    if (limit) params.limit = limit
+    if (cursor) params.cursor = cursor
+    if (status && status !== 'all') params.status = status
+    if (periodMonth) params.periodMonth = periodMonth
+    if (q) params.q = q
+    const { data } = await http.get('/payments/coach/payment-history', { params })
+    return {
+      transactions: data?.transactions || [],
+      nextCursor: data?.nextCursor || null,
+      hasMore: data?.hasMore === true,
+      limit: data?.limit,
+      filters: data?.filters || null,
+    }
+  },
+
   async getPendingParentReports() {
     const { data } = await http.get('/payments/pending-parent-reports')
     return data?.reports || []

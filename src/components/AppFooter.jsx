@@ -6,9 +6,9 @@ const AppFooter = () => {
     <CFooter className="px-4">
       <div>
         <a href="https://onrep.com" target="_blank" rel="noopener noreferrer">
-          OnRep
+          OnRep Academy
         </a>
-        <span className="ms-1">&copy; 2026 OnRep. All rights reserved.</span>
+        <span className="ms-1">&copy; 2026 OnRep Academy. All rights reserved.</span>
       </div>
       <div className="ms-auto text-body-secondary small">PRACTICE · PROGRESS · PERFORMANCE</div>
     </CFooter>

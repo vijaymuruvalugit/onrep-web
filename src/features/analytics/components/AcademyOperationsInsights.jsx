@@ -9,6 +9,7 @@ import analyticsApi from '../api/analyticsApi'
 import DashboardStatCard from '../../dashboard/components/DashboardStatCard'
 import { InsightBarChart, InsightChartCard } from './InsightChartCard'
 import { formatInr } from '../../payments/utils/formatInr'
+import { HOME_STAT_LINKS } from '../../dashboard/utils/homeStatLinks'
 
 function fmtPct(v) {
   if (v == null || Number.isNaN(Number(v))) return '—'
@@ -77,6 +78,7 @@ const AcademyOperationsInsights = () => {
                 title="Active students"
                 value={ops.academyGrowth?.activeStudents ?? '—'}
                 loading={false}
+                to={HOME_STAT_LINKS.activeStudents}
               />
             </CCol>
             <CCol xs={6} md={3}>
@@ -85,6 +87,7 @@ const AcademyOperationsInsights = () => {
                 value={fmtPct(ops.attendanceTrends?.attendanceRate)}
                 hint="Present or late among marked students"
                 loading={false}
+                to={HOME_STAT_LINKS.participationRate}
               />
             </CCol>
             <CCol xs={6} md={3}>
@@ -93,6 +96,7 @@ const AcademyOperationsInsights = () => {
                 value={ops.coachingOperations?.sessionsConducted ?? '—'}
                 hint="Finished sessions in this period"
                 loading={false}
+                to={HOME_STAT_LINKS.sessionsCompleted}
               />
             </CCol>
             <CCol xs={6} md={3}>
@@ -104,6 +108,7 @@ const AcademyOperationsInsights = () => {
                     : '—'
                 }
                 loading={false}
+                to={HOME_STAT_LINKS.collectedMonth}
               />
             </CCol>
             {coaches.length ? (

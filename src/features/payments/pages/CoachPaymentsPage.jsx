@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { useDispatch } from 'react-redux'
-import { useSearchParams } from 'react-router-dom'
+import { useLocation, useSearchParams } from 'react-router-dom'
 import { CAlert, CToast, CToastBody, CToaster } from '@coreui/react'
 import usePayments from '../hooks/usePayments'
 import {
@@ -15,9 +15,11 @@ import {
 import CoachPaymentsHeader from '../components/coach/CoachPaymentsHeader'
 import ObligationsTable from '../components/coach/ObligationsTable'
 import PendingReportsPanel from '../components/coach/PendingReportsPanel'
+import CoachPaymentHistoryPanel from '../components/coach/CoachPaymentHistoryPanel'
 import PayModal from '../components/PayModal'
 import BulkMarkPaidModal from '../components/BulkMarkPaidModal'
 import ConfigurationIssuesBanner from '../components/ConfigurationIssuesBanner'
+import { canCollectObligation } from '../utils/coachObligationBadges'
 
 function reminderOutcomeMessage(data) {
   const outcome = data?.outcome
@@ -42,6 +44,7 @@ import { classifyCollectionResult } from '../utils/submissionOutcome'
  */
 const CoachPaymentsPage = ({ onDataChanged } = {}) => {
   const dispatch = useDispatch()
+  const location = useLocation()
   const [searchParams] = useSearchParams()
   const studentId = searchParams.get('studentId') || null
   const studentName = searchParams.get('studentName') || null
@@ -56,6 +59,7 @@ const CoachPaymentsPage = ({ onDataChanged } = {}) => {
   const [bulkError, setBulkError] = useState('')
   const [bulkOutcome, setBulkOutcome] = useState(null)
   const [toasts, setToasts] = useState([])
+  const [historyReloadToken, setHistoryReloadToken] = useState(0)
 
   const pushToast = useCallback((message, color = 'primary') => {
     setToasts((prev) => [...prev, { id: Date.now() + Math.random(), message, color }])
@@ -70,17 +74,47 @@ const CoachPaymentsPage = ({ onDataChanged } = {}) => {
       dispatch(fetchObligations({ studentId })),
       dispatch(fetchPendingParentReports()),
     ])
+    setHistoryReloadToken((n) => n + 1)
     onDataChanged?.()
   }, [dispatch, studentId, onDataChanged])
+
+  useEffect(() => {
+    const id = String(location.hash || '').replace(/^#/, '')
+    if (id !== 'pending-fees' && id !== 'payment-history') return undefined
+    const timer = window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 80)
+    return () => window.clearTimeout(timer)
+  }, [location.hash, coach.obligationsLoading, reports.pendingLoading])
 
   useEffect(() => {
     void reload()
   }, [reload])
 
-  const validSelectedIds = useMemo(() => {
-    const ids = new Set(coach.obligations.map((ob) => ob.id))
-    return selectedIds.filter((id) => ids.has(id))
-  }, [coach.obligations, selectedIds])
+  useEffect(() => {
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') void reload()
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    window.addEventListener('focus', onVisible)
+    const poll = setInterval(() => {
+      if (document.visibilityState === 'visible') void reload()
+    }, 15000)
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible)
+      window.removeEventListener('focus', onVisible)
+      clearInterval(poll)
+    }
+  }, [reload])
+
+  const validSelectedIds = useMemo(
+    () =>
+      selectedIds.filter((id) => {
+        const ob = coach.obligations.find((row) => row.id === id)
+        return canCollectObligation(ob)
+      }),
+    [coach.obligations, selectedIds],
+  )
 
   const filteredPending = useMemo(() => {
     if (!studentId) return reports.pending
@@ -92,11 +126,16 @@ const CoachPaymentsPage = ({ onDataChanged } = {}) => {
     [coach.obligations, validSelectedIds],
   )
 
-  const handleToggleSelect = useCallback((id) => {
-    setSelectedIds((prev) =>
-      prev.includes(id) ? prev.filter((existingId) => existingId !== id) : [...prev, id],
-    )
-  }, [])
+  const handleToggleSelect = useCallback(
+    (id) => {
+      const ob = coach.obligations.find((row) => row.id === id)
+      if (!canCollectObligation(ob)) return
+      setSelectedIds((prev) =>
+        prev.includes(id) ? prev.filter((existingId) => existingId !== id) : [...prev, id],
+      )
+    },
+    [coach.obligations],
+  )
 
   const handleSelectAll = useCallback((ids, shouldSelect) => {
     setSelectedIds(shouldSelect ? [...ids] : [])
@@ -241,6 +280,7 @@ const CoachPaymentsPage = ({ onDataChanged } = {}) => {
         onReject={handleRejectReport}
       />
 
+      <div id="pending-fees" style={{ scrollMarginTop: '4.5rem' }}>
       <ObligationsTable
         obligations={coach.obligations}
         loading={coach.obligationsLoading}
@@ -263,6 +303,18 @@ const CoachPaymentsPage = ({ onDataChanged } = {}) => {
         onRefresh={reload}
         refreshDisabled={coach.obligationsLoading || reports.pendingLoading}
       />
+      </div>
+
+      <div id="payment-history" style={{ scrollMarginTop: '4.5rem' }}>
+      <CoachPaymentHistoryPanel
+        studentId={studentId}
+        reloadToken={historyReloadToken}
+        onConfirmReport={handleConfirmReport}
+        onRejectReport={handleRejectReport}
+        confirmBusyById={reports.confirmBusyById}
+        rejectBusyById={reports.rejectBusyById}
+      />
+      </div>
 
       <PayModal
         visible={!!payModal}

@@ -41,7 +41,7 @@ export default function OwnerRoleSetupModal({ visible, onConfirm, loading }) {
       </CModalHeader>
       <CModalBody className="px-4 pb-4">
         <p className="text-medium-emphasis mb-4">
-          You created this academy. How will you use OnRep day-to-day? You can change this later in
+          You created this academy. How will you use OnRep Academy day-to-day? You can change this later in
           Settings.
         </p>
 

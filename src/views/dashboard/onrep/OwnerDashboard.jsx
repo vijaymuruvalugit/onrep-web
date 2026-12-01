@@ -42,6 +42,7 @@ import AcademySetupGuide from '../../../features/dashboard/components/AcademySet
 import TrialConvertBanner from '../../../features/payments/components/TrialConvertBanner'
 import { shouldShowTrialConvertBanner } from '../../../features/payments/utils/billingSubscriptionUi'
 import { liveSessionPath } from '../../../features/participation/utils/liveSessionPath'
+import { HOME_STAT_LINKS } from '../../../features/dashboard/utils/homeStatLinks'
 
 const MAX_ACTIONS = 5
 
@@ -233,6 +234,7 @@ const OwnerDashboard = () => {
               value={summary?.activeStudents ?? '—'}
               loading={loading && !summary}
               accentClass="border-start border-4 border-primary"
+              to={HOME_STAT_LINKS.activeStudents}
             />
           </CCol>
           <CCol xs={6} xl={2}>
@@ -242,6 +244,7 @@ const OwnerDashboard = () => {
               hint="Weighted by roster"
               loading={loading && !summary}
               accentClass="border-start border-4 border-success"
+              to={HOME_STAT_LINKS.todayParticipation}
             />
           </CCol>
           <CCol xs={6} xl={2}>
@@ -251,6 +254,7 @@ const OwnerDashboard = () => {
               hint="Sessions marked today"
               loading={loading && !summary}
               accentClass="border-start border-4 border-info"
+              to={HOME_STAT_LINKS.participationRecorded}
             />
           </CCol>
           <CCol xs={6} xl={2}>
@@ -259,6 +263,7 @@ const OwnerDashboard = () => {
               value={summary?.pendingFeesCount ?? '—'}
               loading={loading && !summary}
               accentClass="border-start border-4 border-warning"
+              to={HOME_STAT_LINKS.pendingFees}
             />
           </CCol>
           <CCol xs={6} xl={2}>
@@ -271,6 +276,7 @@ const OwnerDashboard = () => {
               }
               loading={loading && !summary}
               accentClass="border-start border-4 border-success"
+              to={HOME_STAT_LINKS.collectedMonth}
             />
           </CCol>
           <CCol xs={6} xl={2}>
@@ -285,6 +291,7 @@ const OwnerDashboard = () => {
               }
               loading={loading && !summary}
               accentClass="border-start border-4 border-success"
+              to={HOME_STAT_LINKS.collectedMonth}
             />
           </CCol>
           <CCol xs={6} xl={2}>
@@ -293,6 +300,7 @@ const OwnerDashboard = () => {
               value={summary?.todaySessions ?? '—'}
               loading={loading && !summary}
               accentClass="border-start border-4 border-primary"
+              to={HOME_STAT_LINKS.todaySessions}
             />
           </CCol>
           <CCol xs={6} xl={2}>
@@ -301,6 +309,7 @@ const OwnerDashboard = () => {
               value={summary?.activeCoaches ?? '—'}
               loading={loading && !summary}
               accentClass="border-start border-4 border-secondary"
+              to={HOME_STAT_LINKS.activeCoaches}
             />
           </CCol>
         </CRow>

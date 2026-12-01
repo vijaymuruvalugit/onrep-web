@@ -391,7 +391,7 @@ const ParentPaymentHistoryPage = () => {
                   </div>
                   <div className="text-end">
                     <CBadge color={transactionStatusColor(tx.status)}>
-                      {transactionStatusLabel(tx.status) || '—'}
+                      {transactionStatusLabel(tx) || '—'}
                     </CBadge>
                   </div>
                 </li>

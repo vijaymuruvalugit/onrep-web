@@ -124,7 +124,7 @@ export default function PayoutDetailsCard({ onSaved }) {
         </CCardHeader>
         <CCardBody>
           <p className="text-body-secondary small mb-3">
-            Choose where OnRep should settle online fee collections. Add either a bank account or a
+            Choose where OnRep Academy should settle online fee collections. Add either a bank account or a
             UPI ID.
           </p>
           <CAlert color="warning" className="py-2">

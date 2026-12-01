@@ -87,7 +87,7 @@ const VerifyEmailPage = () => {
   return (
     <AuthShell
       title="Verifying your email"
-      subtitle="We are validating your secure access so you can continue to OnRep."
+      subtitle="We are validating your secure access so you can continue to OnRep Academy."
       badge="EMAIL VERIFICATION"
     >
       <div className="onrep-auth-form">

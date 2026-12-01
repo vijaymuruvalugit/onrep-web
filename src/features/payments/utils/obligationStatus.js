@@ -20,10 +20,15 @@ export function effectiveStatus(status, dueDate) {
   return dueDay < today ? 'OVERDUE' : 'PENDING'
 }
 
-export function transactionStatusLabel(status) {
-  if (status === 'PENDING_COACH') return 'Pending coach'
-  if (status === 'CONFIRMED') return 'Confirmed'
-  if (status === 'REJECTED') return 'Rejected'
+/** Prefer passing the full tx `{ status, method }` so Razorpay vs report-paid stay distinct. */
+export function transactionStatusLabel(statusOrTx) {
+  const status = typeof statusOrTx === 'string' ? statusOrTx : statusOrTx?.status
+  const method = String((typeof statusOrTx === 'object' && statusOrTx?.method) || '').toUpperCase()
+  if (status === 'PENDING_COACH') return 'Reported — awaiting coach confirmation'
+  if (status === 'CONFIRMED') {
+    return method === 'RAZORPAY' ? 'Paid online' : 'Paid / settled'
+  }
+  if (status === 'REJECTED') return 'Report rejected'
   if (status === 'RECORDED') return 'Recorded'
   return status || ''
 }

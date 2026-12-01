@@ -28,11 +28,11 @@ const COPY = {
   },
   [CHECKOUT_READINESS_REASONS.NO_LIVE_KEYS]: {
     title: 'Online checkout temporarily unavailable',
-    detail: 'OnRep is finishing the setup on our side. Contact OnRep support if this persists.',
+    detail: 'OnRep Academy is finishing the setup on our side. Contact OnRep Academy support if this persists.',
   },
   [CHECKOUT_READINESS_REASONS.SUBSCRIPTION_INACTIVE]: {
     title: 'Subscription not active',
-    detail: 'Renew your OnRep subscription to continue collecting parent payments.',
+    detail: 'Renew your OnRep Academy subscription to continue collecting parent payments.',
   },
   [CHECKOUT_READINESS_REASONS.MISSING_UPI_OR_VPA]: {
     title: 'UPI ID missing',
@@ -44,7 +44,7 @@ const COPY = {
   },
   [CHECKOUT_READINESS_REASONS.WEBHOOK_NOT_CONFIGURED]: {
     title: 'Payment webhooks not configured',
-    detail: 'Internal configuration error — please contact OnRep support.',
+    detail: 'Internal configuration error — please contact OnRep Academy support.',
   },
 }
 
@@ -52,7 +52,7 @@ export function copyForReason(code) {
   return (
     COPY[code] || {
       title: 'Online payments unavailable',
-      detail: 'Please contact OnRep support.',
+      detail: 'Please contact OnRep Academy support.',
     }
   )
 }

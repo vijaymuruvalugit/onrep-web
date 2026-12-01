@@ -212,7 +212,7 @@ export default function FeePayoutSetupCard({ onSaved }) {
               id="fee-online"
               label={
                 automatedAvailable
-                  ? 'Online — parents pay in OnRep'
+                  ? 'Online — parents pay in OnRep Academy'
                   : 'Online — coming soon'
               }
               checked={paymentModule === 'AUTOMATED'}

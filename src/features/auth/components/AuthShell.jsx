@@ -82,7 +82,7 @@ const AuthShell = ({
               <CCard className="onrep-auth-card border-0 shadow-lg">
                 <CCardBody className="onrep-auth-card-body p-4 p-md-5">
                   <div className="onrep-auth-brand-block">
-                    <img src={primaryLogo} alt="OnRep" className="onrep-auth-card-logo" />
+                    <img src={primaryLogo} alt="OnRep Academy" className="onrep-auth-card-logo" />
                     <p className="onrep-auth-tagline">Practice · Progress · Performance</p>
                   </div>
                   {eyebrowText ? (

@@ -56,12 +56,12 @@ const AppSidebar = () => {
         <CSidebarBrand to={brandTo} className="onrep-sidebar-brand">
           <img
             src={primaryLogo}
-            alt="OnRep"
+            alt="OnRep Academy"
             className="sidebar-brand-full onrep-sidebar-brand-primary"
           />
           <img
             src={brandMark}
-            alt="OnRep"
+            alt="OnRep Academy"
             className="sidebar-brand-narrow onrep-sidebar-brand-primary onrep-sidebar-brand-primary--narrow"
           />
         </CSidebarBrand>

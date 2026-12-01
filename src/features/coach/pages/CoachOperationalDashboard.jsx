@@ -11,6 +11,7 @@ import { COACH_PARTICIPATION_COPY } from '../../../core/productCopy'
 import { formatDisplayDateDmy, formatLocalYmd } from '../../dashboard/utils/calendarDate'
 import DashboardStatCard from '../../dashboard/components/DashboardStatCard'
 import CoachEmbeddedInsights from '../../analytics/components/CoachEmbeddedInsights'
+import { HOME_STAT_LINKS } from '../../dashboard/utils/homeStatLinks'
 
 const quickLinks = [
   { to: '/coach/skating', label: 'Live sessions' },
@@ -74,6 +75,7 @@ const CoachOperationalDashboard = () => {
             value={summary?.todaySessions ?? '—'}
             loading={loading}
             accentClass="onrep-dash-stat--sessions shadow-sm"
+            to={HOME_STAT_LINKS.todaySessions}
           />
         </CCol>
         <CCol xs={6} md={3}>
@@ -82,6 +84,7 @@ const CoachOperationalDashboard = () => {
             value={summary?.studentsToday ?? '—'}
             loading={loading}
             accentClass="border-start border-4 border-info"
+            to={HOME_STAT_LINKS.studentsToday}
           />
         </CCol>
         <CCol xs={6} md={3}>
@@ -90,6 +93,7 @@ const CoachOperationalDashboard = () => {
             value={summary?.attendancePending ?? '—'}
             loading={loading}
             accentClass="border-start border-4 border-warning"
+            to={HOME_STAT_LINKS.participationPending}
           />
         </CCol>
         <CCol xs={6} md={3}>
@@ -99,6 +103,7 @@ const CoachOperationalDashboard = () => {
             hint="Awaiting confirmation"
             loading={loading}
             accentClass="border-start border-4 border-secondary"
+            to={HOME_STAT_LINKS.paymentProofs}
           />
         </CCol>
       </CRow>

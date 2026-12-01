@@ -58,7 +58,7 @@ function copyForState({ state, billing_context, payment }) {
   if (state === 'TRIAL_EXPIRED' && billing_context === 'NEW_SIGNUP') {
     return {
       title: 'Activate your academy',
-      description: 'Continue using OnRep by activating your subscription.',
+      description: 'Continue using OnRep Academy by activating your subscription.',
       tone: 'primary',
     }
   }

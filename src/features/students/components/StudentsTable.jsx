@@ -44,7 +44,16 @@ const PlaceholderRows = () =>
     </CTableRow>
   ))
 
-const StudentsTable = ({ students, loading, onRetry, error, canRetry = false }) => {
+const StudentsTable = ({
+  students,
+  loading,
+  onRetry,
+  error,
+  canRetry = false,
+  emptyTitle = 'No students added yet.',
+  emptyHint = 'Start by creating the first student profile.',
+  showEmptyAction = true,
+}) => {
   const navigate = useNavigate()
 
   const rows = useMemo(
@@ -113,13 +122,13 @@ const StudentsTable = ({ students, loading, onRetry, error, canRetry = false }) 
                   <CTableDataCell colSpan={COLUMN_COUNT}>
                     <div className="text-center py-5">
                       <CIcon icon={cilPeople} size="xl" className="text-body-secondary mb-2" />
-                      <div className="fw-semibold">No students added yet.</div>
-                      <div className="text-body-secondary small mb-3">
-                        Start by creating the first student profile.
-                      </div>
-                      <CButton as={Link} color="primary" to="/coach/students/new">
-                        Add Student
-                      </CButton>
+                      <div className="fw-semibold">{emptyTitle}</div>
+                      <div className="text-body-secondary small mb-3">{emptyHint}</div>
+                      {showEmptyAction ? (
+                        <CButton as={Link} color="primary" to="/coach/students/new">
+                          Add Student
+                        </CButton>
+                      ) : null}
                     </div>
                   </CTableDataCell>
                 </CTableRow>

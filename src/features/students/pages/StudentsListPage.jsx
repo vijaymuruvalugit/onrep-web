@@ -1,11 +1,9 @@
 import React, { useEffect, useMemo } from 'react'
-import { CAlert, CCard, CCardBody, CPagination, CPaginationItem } from '@coreui/react'
+import { CCard, CCardBody, CPagination, CPaginationItem } from '@coreui/react'
 import { useStudents } from '../hooks/useStudents'
 import StudentsFilters from '../components/StudentsFilters'
 import StudentsTable from '../components/StudentsTable'
 import { getStudentParent } from '../utils/studentMappers'
-
-const CLIENT_FILTER_LIMIT = 200
 
 const StudentsListPage = () => {
   const {
@@ -21,14 +19,10 @@ const StudentsListPage = () => {
 
   useEffect(() => {
     loadStudents({
-      search: filters.search || undefined,
-      status: filters.status || undefined,
-      activity: filters.activity || undefined,
-      batch: filters.batch || undefined,
       page: pagination.page,
       pageSize: pagination.pageSize,
     })
-  }, [loadStudents, filters, pagination.page, pagination.pageSize])
+  }, [loadStudents, pagination.page, pagination.pageSize])
 
   const activityOptions = useMemo(() => {
     const values = new Set()
@@ -39,9 +33,12 @@ const StudentsListPage = () => {
     return [...values].sort((a, b) => a.localeCompare(b))
   }, [items])
 
+  const hasActiveFilters = Boolean(
+    filters.search.trim() || filters.status || filters.activity || filters.batch,
+  )
+
   const filteredItems = useMemo(() => {
     if (pagination.hasServerPagination) return items
-    if (items.length > CLIENT_FILTER_LIMIT) return items
     const search = filters.search.trim().toLowerCase()
     return items.filter((student) => {
       const bySearch =
@@ -75,36 +72,31 @@ const StudentsListPage = () => {
 
   return (
     <>
-      {items.length > CLIENT_FILTER_LIMIT && !pagination.hasServerPagination ? (
-        <CAlert color="warning">
-          Large dataset detected. Search and filter are delegated to backend parameters when
-          available.
-        </CAlert>
-      ) : null}
-
       <StudentsFilters
         filters={filters}
         onChange={handleFiltersChange}
         onReset={handleResetFilters}
         activityOptions={activityOptions}
-        disabled={listLoading}
       />
 
       <StudentsTable
         students={filteredItems}
-        loading={listLoading}
+        loading={listLoading && items.length === 0}
         error={listError}
         onRetry={() =>
           loadStudents({
-            search: filters.search || undefined,
-            status: filters.status || undefined,
-            activity: filters.activity || undefined,
-            batch: filters.batch || undefined,
             page,
             pageSize: pagination.pageSize,
           })
         }
         canRetry
+        emptyTitle={hasActiveFilters ? 'No students match' : 'No students added yet.'}
+        emptyHint={
+          hasActiveFilters
+            ? 'Try a different name, status, or batch.'
+            : 'Start by creating the first student profile.'
+        }
+        showEmptyAction={!hasActiveFilters}
       />
 
       <CCard className="mt-3">

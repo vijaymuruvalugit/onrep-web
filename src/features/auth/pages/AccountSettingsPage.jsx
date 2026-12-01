@@ -125,7 +125,7 @@ export default function AccountSettingsPage() {
                   . Convert to a paid plan from billing.
                 </>
               ) : (
-                'Manage your OnRep plan and invoices.'
+                'Manage your OnRep Academy plan and invoices.'
               )}
             </p>
             <CButton as={Link} to="/coach/billing" color="primary" size="sm">
@@ -140,7 +140,7 @@ export default function AccountSettingsPage() {
           <CCardHeader className="fw-semibold">My Role</CCardHeader>
           <CCardBody>
             <p className="text-medium-emphasis mb-4">
-              Choose how you use OnRep day-to-day. This controls which tools appear in your sidebar.
+              Choose how you use OnRep Academy day-to-day. This controls which tools appear in your sidebar.
             </p>
 
             {success && (
