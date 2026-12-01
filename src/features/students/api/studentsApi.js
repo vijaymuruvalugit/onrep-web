@@ -67,11 +67,32 @@ export const studentsApi = {
     return data || {}
   },
 
+  async getAdultAccess(studentId) {
+    const { data } = await http.get(`/students/${encodeURIComponent(studentId)}/adult-access`)
+    return data || {}
+  },
+
+  async inviteAdultAccess(studentId, { phone, name, expiresInDays } = {}) {
+    const { data } = await http.post(`/students/${encodeURIComponent(studentId)}/adult-access/invite`, {
+      phone,
+      name,
+      expiresInDays,
+    })
+    return data || {}
+  },
+
+  async revokeAdultAccess(studentId) {
+    const { data } = await http.delete(`/students/${encodeURIComponent(studentId)}/adult-access`)
+    return data || {}
+  },
+
+  /** @deprecated ENR-03 — use inviteAdultAccess */
   async enableLogin(studentId, phone) {
     const { data } = await http.post(`/students/${encodeURIComponent(studentId)}/enable-login`, { phone })
     return data || {}
   },
 
+  /** @deprecated ENR-03 — use revokeAdultAccess */
   async disableLogin(studentId) {
     const { data } = await http.delete(`/students/${encodeURIComponent(studentId)}/enable-login`)
     return data || {}

@@ -92,7 +92,9 @@ function isStudentsExempt(pathname) {
     nested.startsWith('parents/') ||
     nested === 'login-status' ||
     nested === 'enable-login' ||
-    nested.startsWith('enable-login')
+    nested.startsWith('enable-login') ||
+    nested === 'adult-access' ||
+    nested.startsWith('adult-access')
   )
 }
 

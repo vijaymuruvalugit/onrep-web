@@ -14,7 +14,7 @@ import {
 import { useStudents } from '../hooks/useStudents'
 import StudentStatusBadge from '../components/StudentStatusBadge'
 import StudentParentsCard from '../components/StudentParentsCard'
-import StudentLoginCard from '../components/StudentLoginCard'
+import AdultAccessCard from '../components/AdultAccessCard'
 import StudentSkatingSnapshotCard from '../../skating/components/StudentSkatingSnapshotCard'
 import StudentCoachingActivityCard from '../components/StudentCoachingActivityCard'
 import StudentProgressCardsCard from '../components/StudentProgressCardsCard'
@@ -167,7 +167,7 @@ const StudentDetailPage = () => {
         </CCol>
         <CCol lg={6}>
           <StudentParentsCard studentId={studentId} studentName={name} />
-          <StudentLoginCard studentId={studentId} studentName={name} />
+          <AdultAccessCard studentId={studentId} studentName={name} />
           <StudentFeePlanCard
             studentId={studentId}
             activityId={selectedStudent.activity_id || selectedStudent.activityId || ''}
