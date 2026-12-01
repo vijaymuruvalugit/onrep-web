@@ -56,6 +56,9 @@ const StudentsListPage = React.lazy(() => import('../features/students/pages/Stu
 const StudentCreatePage = React.lazy(() => import('../features/students/pages/StudentCreatePage'))
 const StudentImportPage = React.lazy(() => import('../features/students/pages/StudentImportPage'))
 const StudentDetailPage = React.lazy(() => import('../features/students/pages/StudentDetailPage'))
+const EnrollmentInvitesPage = React.lazy(
+  () => import('../features/enrollment/pages/EnrollmentInvitesPage')
+)
 const StudentEditPage = React.lazy(() => import('../features/students/pages/StudentEditPage'))
 const BatchesListPage = React.lazy(() => import('../features/batches/pages/BatchesListPage'))
 const BatchWorkspacePage = React.lazy(() => import('../features/batches/pages/BatchWorkspacePage'))
@@ -155,6 +158,7 @@ export const DASHBOARD_PAGE_REGISTRATION = Object.freeze([
   { path: '/coach/students/new', component: StudentCreatePage },
   { path: '/coach/students/:studentId', component: StudentDetailPage },
   { path: '/coach/students/:studentId/edit', component: StudentEditPage },
+  { path: '/coach/enrollment-invites', component: EnrollmentInvitesPage },
   { path: '/coach/places', component: PlacesListPage },
   { path: '/coach/places/new', component: PlaceCreatePage },
   { path: '/coach/places/:placeId', component: PlaceDetailPage },

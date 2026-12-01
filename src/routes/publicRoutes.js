@@ -8,6 +8,9 @@ const ResetPasswordPage = React.lazy(() => import('../features/auth/pages/ResetP
 const VerifyEmailPage = React.lazy(() => import('../features/auth/pages/VerifyEmailPage'))
 const AcceptCoachInvitePage = React.lazy(() => import('../features/auth/pages/AcceptCoachInvitePage'))
 const AcceptParentInvitePage = React.lazy(() => import('../features/auth/pages/AcceptParentInvitePage'))
+const AcceptEnrollmentInvitePage = React.lazy(
+  () => import('../features/auth/pages/AcceptEnrollmentInvitePage')
+)
 const Page404 = React.lazy(() => import('../views/pages/page404/Page404'))
 const Page500 = React.lazy(() => import('../views/pages/page500/Page500'))
 
@@ -22,6 +25,11 @@ export const publicRoutes = [
   { path: '/auth/verify-email/:token', name: 'Verify Email', element: VerifyEmailPage },
   { path: '/accept-invite', name: 'Accept Coach Invite', element: AcceptCoachInvitePage },
   { path: '/accept-parent-invite', name: 'Accept Parent Invite', element: AcceptParentInvitePage },
+  {
+    path: '/accept-enrollment-invite',
+    name: 'Accept Enrollment Invite',
+    element: AcceptEnrollmentInvitePage,
+  },
   { path: '/404', name: '404', element: Page404 },
   { path: '/500', name: '500', element: Page500 },
   { path: '/login', name: 'Legacy Login Redirect', element: LoginPage },

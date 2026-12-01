@@ -25,6 +25,7 @@ export const ONREP_ROUTE_DEFS = [
   { path: '/coach/students/new', name: 'Add Student', exact: true },
   { path: '/coach/students/:studentId', name: 'Student Profile', exact: true },
   { path: '/coach/students/:studentId/edit', name: 'Edit Student', exact: true },
+  { path: '/coach/enrollment-invites', name: 'Enrollment invites', exact: true },
   { path: '/coach/places', name: 'Places', exact: true },
   { path: '/coach/places/new', name: 'Add Place', exact: true },
   { path: '/coach/places/:placeId/edit', name: 'Edit Place', exact: true },
