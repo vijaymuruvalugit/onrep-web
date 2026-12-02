@@ -33,6 +33,12 @@ const STATUS_COLOR = {
   expired: 'secondary',
 }
 
+const GAP_LINK = {
+  MISSING_FEE_PLAN: { to: '/coach/payments/settings', label: 'Go to Payment Settings' },
+  MISSING_BATCH: { to: '/coach/batches', label: 'Go to Batches' },
+  MISSING_ACTIVITY: { to: '/coach/activities', label: 'Go to Academy activities' },
+}
+
 const emptyForm = () => ({
   phone: '',
   name: '',
@@ -175,9 +181,19 @@ export default function EnrollmentInvitesPage() {
         <CAlert color="warning">
           Configure the academy before inviting:
           <ul className="mb-0 mt-2">
-            {gaps.map((g) => (
-              <li key={g.code}>{g.message}</li>
-            ))}
+            {gaps.map((g) => {
+              const target = GAP_LINK[g.code]
+              return (
+                <li key={g.code}>
+                  {g.message}{' '}
+                  {target ? (
+                    <Link to={target.to} className="alert-link fw-semibold">
+                      {target.label} →
+                    </Link>
+                  ) : null}
+                </li>
+              )
+            })}
           </ul>
         </CAlert>
       ) : null}
